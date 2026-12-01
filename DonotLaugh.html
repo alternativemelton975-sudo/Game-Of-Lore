@@ -4,18 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Don't Laugh</title>
-    <link rel="stylesheet" href="GameOfLore.CSS">
+    <link rel="stylesheet" href="/GameOfLore.CSS">
 </head>
 <body>
+    <main>
+        <h1>Don't Laugh</h1>
+        <p>Cover Your Ears</p>
+        <audio id="laugh" src="/assets/maniacal_laugh.wav" preload="auto"></audio>
+        <button id="play-laugh" type="button">Play the laugh</button>
+    </main>
     <script>
-        const audio = localStorage.getItem('audioPlayed');
-        if (!audio) {
-            const audio = new Audio('./assets/maniacal_laugh.wav');
-            audio.play();
-            localStorage.setItem('audioPlayed', 'true');
-        }
+        const laugh = document.getElementById("laugh");
+        document.getElementById("play-laugh").addEventListener("click", () => {
+            laugh.currentTime = 0;
+            laugh.play();
+
+            const button = document.getElementById("play-laugh");
+            button.disabled = true; 
+            const paragraph = document.createElement("p");
+            paragraph.textContent = "You have completed the first minigame!";
+            document.querySelector("main").appendChild(paragraph);
+            paragraph.setAttribute("aria-live", "polite");
+            const link = document.createElement("a");
+            link.href = "/index.html";
+            link.textContent = "Back to the game list";
+            document.querySelector("main").appendChild(link);
+            package.json 
+            console.log("You have completed the first minigame!");
+        });
     </script>
-    <h1>Don't Laugh</h1>
-    <p>Even when you hear the sound don't laugh.</p>
 </body>
 </html>

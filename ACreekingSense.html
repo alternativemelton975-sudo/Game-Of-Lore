@@ -4,25 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Creeking Sense</title>
-    <link rel="stylesheet" href="GameOfLore.CSS">
+    <link rel="stylesheet" href="/GameOfLore.CSS">
 </head>
 <body>
-    <img id="image" src="./assets/dark_room_slow_rotate.gif" alt="Image">
-    <script>
-        const image = document.getElementById('image');
-        const clickSound = new Audio('./assets/creaking_sound.wav');
-        
-        image.addEventListener('click', () => {
-            clickSound.play();
+    <style>
+        .image-button {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+           position: center;
+        }
 
-            text = document.createElement('p');
-            text.textContent = "Broken floorboards creaking, loud sounds, and fear";
-            document.body.appendChild(text);
-            if (text.textContent === "Broken floorboards creaking, loud sounds, and fear") {
-                setTimeout(() => {
-                    window.location.href = "DonotLaugh.html";
-                }, 600);
-            }
-        });</script>
+        .image-button img {
+            height: 800px;
+            width: 800px;
+            position: center;
+        }
+
+    </style>
+    <main>
+        <h1>A Creeking Sense</h1>
+        <p>Click the image to continue.</p>
+       <button id="continue-button" class="image-button" type="button" aria-label="Continue">
+            <img id="image" src="/assets/dark_room_slow_rotate.gif" alt="A dark room slowly rotating">
+        </button>
+        <p id="message" aria-live="polite"></p>
+    </main>
+    <script>
+        const continueButton = document.getElementById("continue-button");
+        const message = document.getElementById("message");
+        const clickSound = new Audio("/assets/creaking_sound.wav");
+
+        continueButton.addEventListener("click", () => {
+            continueButton.disabled = true;
+            clickSound.play();
+            message.textContent = "Broken floorboards creak in the dark...";
+            window.setTimeout(() => {
+                window.location.href = "/DonotLaugh.html";
+            }, 600);
+        });
+    </script>
 </body>
 </html>
