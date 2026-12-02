@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/GameOfLore.CSS">
+    <link rel="stylesheet" href="./assets/GameOfLore.css">
     <title><%= title %></title>
 </head>
 <body>
     <main>
         <h1>Welcome to GameOfLore</h1>
-        <h2>First Minigame</h2>
-        <p>Solve the code, explore A Creeking Sense, and finish at Don't Laugh.</p>
         <nav aria-label="First minigame">
     <% minigames.forEach((minigame) => { %>
         <p><a href="<%= minigame.href %>"><%= minigame.name %></a></p>

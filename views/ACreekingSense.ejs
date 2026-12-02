@@ -4,36 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Creeking Sense</title>
-    <link rel="stylesheet" href="/GameOfLore.CSS">
+    <link rel="stylesheet" href="./assets/GameOfLore.css">
 </head>
 <body>
-    <style>
-        .image-button {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-           position: center;
-        }
-
-        .image-button img {
-            height: 800px;
-            width: 800px;
-            position: center;
-        }
-
-    </style>
     <main>
         <h1>A Creeking Sense</h1>
         <p>Click the image to continue.</p>
        <button id="continue-button" class="image-button" type="button" aria-label="Continue">
             <img id="image" src="/assets/dark_room_slow_rotate.gif" alt="A dark room slowly rotating">
         </button>
-        <p id="message" aria-live="polite"></p>
+        <p id="secret-msg" aria-live="polite">I am Watching You</p>
     </main>
     <script>
         const continueButton = document.getElementById("continue-button");
-        const message = document.getElementById("message");
+        const message = document.getElementById("secret-msg");
         const clickSound = new Audio("/assets/creaking_sound.wav");
 
         continueButton.addEventListener("click", () => {

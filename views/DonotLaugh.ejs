@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Don't Laugh</title>
-    <link rel="stylesheet" href="/GameOfLore.CSS">
+    <link rel="stylesheet" href="./assets/GameOfLore.css">
 </head>
 <body>
     <main>
         <h1>Don't Laugh</h1>
         <p>Cover Your Ears</p>
-        <audio id="laugh" src="/assets/maniacal_laugh.wav" preload="auto"></audio>
-        <button id="play-laugh" type="button">Play the laugh</button>
+        <audio id="laugh" src="./assets/maniacal_laugh.wav" preload="auto"></audio>
+        <button id="play-laugh" type="button">Play the Silly Sound</button>
     </main>
     <script>
         const laugh = document.getElementById("laugh");
@@ -29,7 +29,6 @@
             link.href = "/index.html";
             link.textContent = "Back to the game list";
             document.querySelector("main").appendChild(link);
-            package.json 
             console.log("You have completed the first minigame!");
         });
     </script>

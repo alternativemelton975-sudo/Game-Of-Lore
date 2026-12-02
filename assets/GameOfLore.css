@@ -54,11 +54,12 @@ input {
     padding: 0;
     border: 0;
     background: transparent;
+    
 }
 
 .image-button img {
     display: block;
-    width: min(100%, 32rem);
-    height: auto;
+    height: 750px;
+    width: 750px;
 }
 

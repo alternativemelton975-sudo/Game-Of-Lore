@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Deep Communication</title>
-    <link rel="stylesheet" href="/GameOfLore.CSS">
+    <link rel="stylesheet" href="./assets/GameOfLore.css">
 </head>
 <body>
     <main>
@@ -19,7 +19,6 @@
             <button type="submit">Answer</button>
         </form>
         <p id="feedback" aria-live="polite"></p>
-        <p><a href="/">Back to the game list</a></p>
     </main>
     <script>
         const answerForm = document.getElementById("answer-form");
@@ -28,7 +27,7 @@
 
         answerForm.addEventListener("submit", (event) => {
             event.preventDefault();
-            const answer = answerInput.value.replace(/\s/g, "");
+            const answer = answerInput.value.replace(/[\s,]/g, "");
 
             if (answer === "3181523") {
                 window.location.href = "/ACreekingSense.html";
