@@ -18,6 +18,7 @@ const pages = {
   "/ADeepCommunication.html": "ADeepCommunication",
   "/ACreekingSense.html": "ACreekingSense",
   "/DonotLaugh.html": "DonotLaugh",
+  "/FIRE.html": "FIRE",
 };
 
 // Home page

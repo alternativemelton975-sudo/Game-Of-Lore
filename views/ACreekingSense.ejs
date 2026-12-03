@@ -9,25 +9,33 @@
 <body>
     <main>
         <h1>A Creeking Sense</h1>
-        <p>Click the image to continue.</p>
+        <p>Click the image before it's too late!</p>
        <button id="continue-button" class="image-button" type="button" aria-label="Continue">
             <img id="image" src="/assets/dark_room_slow_rotate.gif" alt="A dark room slowly rotating">
         </button>
-        <p id="secret-msg" aria-live="polite">I am Watching You</p>
-    </main>
-    <script>
-        const continueButton = document.getElementById("continue-button");
-        const message = document.getElementById("secret-msg");
-        const clickSound = new Audio("/assets/creaking_sound.wav");
+       <p id="message"></p>
 
-        continueButton.addEventListener("click", () => {
-            continueButton.disabled = true;
-            clickSound.play();
-            message.textContent = "Broken floorboards creak in the dark...";
-            window.setTimeout(() => {
-                window.location.href = "/DonotLaugh.html";
-            }, 600);
-        });
-    </script>
+<a id="secret-link" href="/FIRE.html" hidden>
+    I am Watching You!
+</a>
+
+<script>
+const continueButton = document.getElementById("continue-button");
+const message = document.getElementById("message");
+const clickSound = new Audio("/assets/creaking_sound.wav");
+
+continueButton.addEventListener("click", () => {
+    continueButton.disabled = true;
+    clickSound.play();
+
+    message.textContent = "Broken floorboards creak in the dark...";
+
+    document.getElementById("secret-link").hidden = false;
+
+    setTimeout(() => {
+        window.location.href = "/DonotLaugh.html";
+    }, 5000);
+});
+</script>
 </body>
 </html>

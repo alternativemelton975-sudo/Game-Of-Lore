@@ -63,3 +63,39 @@ input {
     width: 750px;
 }
 
+a{
+    color: #d7e83a;
+    text-decoration: underline;
+}
+
+#blue-fire {
+    width: 500px;
+    animation: fire-flicker 0.15s infinite alternate,
+               fire-float 2s infinite ease-in-out;
+}
+
+@keyframes fire-flicker {
+    from {
+        transform: scale(1) rotate(-1deg);
+        filter: brightness(100%);
+    }
+
+    to {
+        transform: scale(1.03) rotate(1deg);
+        filter: brightness(125%);
+    }
+}
+
+@keyframes fire-float {
+    0% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+
+    100% {
+        translate: 0 0;
+    }
+}
