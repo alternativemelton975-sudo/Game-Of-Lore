@@ -7,14 +7,11 @@ const pool = new Pool({
   port: process.env.DB_PORT || 5432,
   database: process.env.DB_NAME || "gameoflore",
   user: process.env.DB_USER || "gameuser",
-  password: process.env.DB_PASSWORD,
-  ssl: process.env.NODE_ENV === "production"
-    ? { rejectUnauthorized: false }
-    : false
+  password: process.env.DB_PASSWORD
 });
 
 pool.on("connect", () => {
-  console.log("Connected to PostgreSQL database");
+  console.log("Connected to PostgreSQL");
 });
 
 pool.on("error", (err) => {
