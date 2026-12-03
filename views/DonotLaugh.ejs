@@ -13,24 +13,6 @@
         <audio id="laugh" src="./assets/maniacal_laugh.wav" preload="auto"></audio>
         <button id="play-laugh" type="button">Play the Silly Sound</button>
     </main>
-    <script>
-        const laugh = document.getElementById("laugh");
-        document.getElementById("play-laugh").addEventListener("click", () => {
-            laugh.currentTime = 0;
-            laugh.play();
-
-            const button = document.getElementById("play-laugh");
-            button.disabled = true; 
-            const paragraph = document.createElement("p");
-            paragraph.textContent = "You have completed the first minigame!";
-            document.querySelector("main").appendChild(paragraph);
-            paragraph.setAttribute("aria-live", "polite");
-            const link = document.createElement("a");
-            link.href = "/index.html";
-            link.textContent = "Back to the game list";
-            document.querySelector("main").appendChild(link);
-            console.log("You have completed the first minigame!");
-        });
-    </script>
+    <script src="/assets/donot-laugh.js"></script>
 </body>
 </html>

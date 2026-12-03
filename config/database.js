@@ -2,12 +2,23 @@ require("dotenv").config();
 
 const { Pool } = require("pg");
 
+if (!process.env.DB_PASSWORD) {
+  throw new Error("DB_PASSWORD is required");
+}
+
 const pool = new Pool({
   host: process.env.DB_HOST || "localhost",
   port: process.env.DB_PORT || 5432,
   database: process.env.DB_NAME || "gameoflore",
   user: process.env.DB_USER || "gameuser",
-  password: process.env.DB_PASSWORD
+  password: process.env.DB_PASSWORD,
+  application_name: "game-of-lore",
+  ssl: process.env.DB_SSL === "true"
+    ? { rejectUnauthorized: true }
+    : false,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000
 });
 
 pool.on("connect", () => {
@@ -24,7 +35,8 @@ async function testConnection() {
     console.log("Database connection successful");
     client.release();
   } catch (err) {
-    console.error("Database connection failed:", err.message);
+    console.error("Database connection failed");
+    console.error(err && err.code ? `PostgreSQL error code: ${err.code}` : "Unknown database error");
   }
 }
 

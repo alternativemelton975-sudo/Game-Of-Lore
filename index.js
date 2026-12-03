@@ -17,13 +17,26 @@ testConnection();
 // Hide Express signature
 app.disable("x-powered-by");
 
-// Trust reverse proxies (Render, Azure, Nginx)
-app.set("trust proxy", 1);
+// Trust only the explicitly configured reverse proxy.
+app.set("trust proxy", process.env.TRUST_PROXY || false);
 
 // Security headers
 app.use(
   helmet({
-    contentSecurityPolicy: false
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
+        imgSrc: ["'self'", "data:"],
+        mediaSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"]
+      }
+    },
+    crossOriginEmbedderPolicy: false
   })
 );
 
