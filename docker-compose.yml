@@ -14,6 +14,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       DB_SSL: "false"
       TRUST_PROXY: "false"
+      GAME_DEEP_COMMUNICATION_ANSWER: ${GAME_DEEP_COMMUNICATION_ANSWER:?Set GAME_DEEP_COMMUNICATION_ANSWER in .env}
     depends_on:
       - postgres
 

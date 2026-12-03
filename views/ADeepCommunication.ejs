@@ -15,7 +15,8 @@
         <p>What is the bird of death?</p>
         <form id="answer-form">
             <label for="answer">Enter the code:</label>
-            <input id="answer" name="answer" type="text" autocomplete="off" required>
+            <input id="answer" name="answer" type="text" inputmode="numeric"
+                   pattern="[0-9,\s]+" maxlength="255" autocomplete="off" required>
             <button type="submit">Answer</button>
         </form>
         <p id="feedback" aria-live="polite"></p>
