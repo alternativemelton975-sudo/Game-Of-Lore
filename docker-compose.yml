@@ -13,6 +13,7 @@ services:
       DB_USER: ${DB_USER:-gameuser}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       DB_SSL: "false"
+      TRUST_PROXY: "false"
     depends_on:
       - postgres
 
@@ -23,7 +24,7 @@ services:
     environment:
       POSTGRES_DB: gameoflore
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-${DB_PASSWORD:?Set DB_PASSWORD in .env}}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       DB_USER: ${DB_USER:-gameuser}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:

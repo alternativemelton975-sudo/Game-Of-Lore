@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS attempt_logs (
     CONSTRAINT attempt_logs_page_name_not_blank CHECK (BTRIM(page_name) <> '')
 );
 
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+
 CREATE INDEX IF NOT EXISTS progress_player_id_idx ON progress(player_id);
 CREATE INDEX IF NOT EXISTS attempt_logs_player_id_idx ON attempt_logs(player_id);
 CREATE INDEX IF NOT EXISTS attempt_logs_created_at_idx ON attempt_logs(created_at DESC);

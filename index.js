@@ -17,8 +17,12 @@ testConnection();
 // Hide Express signature
 app.disable("x-powered-by");
 
-// Trust only the explicitly configured reverse proxy.
-app.set("trust proxy", process.env.TRUST_PROXY || false);
+// Trust only an explicitly configured proxy range.
+const trustProxy = process.env.TRUST_PROXY;
+app.set(
+  "trust proxy",
+  trustProxy && trustProxy !== "false" ? trustProxy : false
+);
 
 // Security headers
 app.use(
@@ -122,19 +126,6 @@ for (const [route, view] of Object.entries(pages)) {
     res.render(view);
   });
 }
-
-/*
- * API Endpoint
- */
-
-app.post("/api/data", (req, res) => {
-  const data = req.body;
-
-  res.status(200).json({
-    message: "Data received",
-    data
-  });
-});
 
 /*
  * 404 Handler
