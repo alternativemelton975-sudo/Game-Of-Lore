@@ -1,11 +1,32 @@
+version: "3.9"
+
 services:
   app:
-    build:
-      context: .
-    init: true
+    build: .
+    container_name: gameoflore-app
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
       NODE_ENV: production
-      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: gameoflore
+      DB_USER: gameuser
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: gameoflore-db
     restart: unless-stopped
+    environment:
+      POSTGRES_DB: gameoflore
+      POSTGRES_USER: gameuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
