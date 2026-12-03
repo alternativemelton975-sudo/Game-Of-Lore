@@ -1,12 +1,15 @@
 const { testConnection } = require("./config/database");
+
 require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+
 const app = express();
 
+testConnection();
 /*
  * Security Settings
  */
