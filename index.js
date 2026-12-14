@@ -182,7 +182,9 @@ app.post("/api/minigames/deep-communication/attempt", attemptLimiter, async (req
     });
   }
 
-  const correctAnswer = process.env.GAME_DEEP_COMMUNICATION_ANSWER;
+  const correctAnswer = process.env.GAME_DEEP_COMMUNICATION_ANSWER
+    .replace(/[\s,]/g, "")
+    .slice(0, 255);
   const answerHash = crypto.createHash("sha256").update(answer).digest();
   const correctAnswerHash = crypto.createHash("sha256").update(correctAnswer).digest();
   const success = crypto.timingSafeEqual(answerHash, correctAnswerHash);
