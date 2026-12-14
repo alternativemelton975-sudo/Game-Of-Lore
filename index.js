@@ -58,17 +58,6 @@ const apiLimiter = rateLimit({
 
 app.use(apiLimiter);
 
-const attemptLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: "Too many attempts. Please try again later."
-  }
-});
-
 /*
  * EJS Setup
  */
@@ -143,7 +132,7 @@ for (const [route, view] of Object.entries(pages)) {
  * Server-side game validation
  */
 
-app.post("/api/minigames/deep-communication/attempt", attemptLimiter, async (req, res, next) => {
+app.post("/api/minigames/deep-communication/attempt", async (req, res, next) => {
   const origin = req.get("origin");
   if (origin) {
     const forwardedProtocol = req.get("x-forwarded-proto");
@@ -197,10 +186,6 @@ app.post("/api/minigames/deep-communication/attempt", attemptLimiter, async (req
     );
   } catch (err) {
     console.error("Failed to record game attempt:", err && err.code ? err.code : err);
-    return res.status(503).json({
-      success: false,
-      error: "The game is temporarily unavailable."
-    });
   }
 
   if (success) {
